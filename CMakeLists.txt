@@ -38,6 +38,13 @@ target_link_libraries(signed_tests PRIVATE signed_core Qt6::Test)
 add_test(NAME signed_tests COMMAND signed_tests)
 set_tests_properties(signed_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
 
+# A separate process because NSS and the app's store are process-global: this
+# suite needs a store that was created protected from the start.
+add_executable(password_tests tests/password_tests.cpp)
+target_link_libraries(password_tests PRIVATE signed_core Qt6::Test)
+add_test(NAME password_tests COMMAND password_tests)
+set_tests_properties(password_tests PROPERTIES ENVIRONMENT QT_QPA_PLATFORM=offscreen)
+
 # The command line is tested as an agent uses it: the built binary, no
 # display. python3 is found when the tests run, so building needs none and a
 # missing one fails the run rather than skipping these.
